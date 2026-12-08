@@ -10,3 +10,8 @@ Coleção de parsers escritos em C, com foco em segurança de memória, tratamen
 
 ## Parsers
 
+### INI (`ini_parser`) — Implementado
+Parser linha a linha baseado em `FILE*` para arquivos `.ini`.
+- Suporta chaves globais na seção `default`, seções nomeadas `[secao]` e comentários com `;` ou `#`.
+- Ignora linhas vazias e apara espaços em branco nas extremidades de seções, chaves e valores.
+- Permite consulta por nome e por índice (`_at`).
