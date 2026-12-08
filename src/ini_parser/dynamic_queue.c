@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "dinamic_queue.h"
+#include "dynamic_queue.h"
 
 typedef struct Node{
     void* element;

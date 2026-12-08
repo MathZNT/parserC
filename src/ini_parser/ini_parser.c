@@ -3,7 +3,7 @@
 #include <string.h>
 #include <ctype.h>
 #include "ini_parser.h"
-#include "dinamic_queue.h"
+#include "dynamic_queue.h"
 
 #define LINE_SIZE 1024
 
@@ -22,9 +22,6 @@ struct IniDocument{
     struct section** sections;
     int section_count;
 };
-/*lista encadeada de seções, cada nó dessa lista contém
-uma lista encadeada de keys e seu tamanho , cada nó contem a key e o valor
-sempre vai ter a seção default para keys globais */
 
 char *aux_trim_inplace(char *str)
 {
@@ -370,6 +367,12 @@ int ini_key_count_at(const IniDocument *doc, const int section)
 {
     if(!doc || section < 0 || section >= doc->section_count) return 0;
     return doc->sections[section]->key_count;
+}
+char* ini_key_name_at(const IniDocument *doc, const int section, const int key)
+{
+    if(!doc || section < 0 || section >= doc->section_count) return NULL;
+    if(key < 0 || key >= doc->sections[section]->key_count) return NULL;
+    return doc->sections[section]->keys[key]->name;
 }
 char* ini_key_name(const IniDocument *doc, const char* section, const int key_index)
 {

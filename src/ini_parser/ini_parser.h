@@ -24,6 +24,7 @@ char* ini_section_name(const IniDocument *doc, const int sec_index);
 /* busca por chaves em seções */
 int ini_key_count(const IniDocument *doc, const char* section);
 int ini_key_count_at(const IniDocument *doc, const int section);
+char* ini_key_name_at(const IniDocument *doc, const int section, const int key);
 char* ini_key_name(const IniDocument *doc, const char* section, const int key_index);
 
 /* busca por valores a partir de uma seção e uma chave */
