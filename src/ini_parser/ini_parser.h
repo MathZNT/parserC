@@ -1,5 +1,5 @@
-#ifndef INI_PARSER_H
-#define INI_PARSER_H
+#ifndef INI_PARSER_H_INCLUDED
+#define INI_PARSER_H_INCLUDED
 
 #include <stdio.h>
 
@@ -7,10 +7,10 @@ typedef struct IniDocument IniDocument;
 
 typedef enum {
     INI_OK = 0,
-    INI_ERR_SYNTAX,
-    INI_ERR_ARG,
-    INI_ERR_IO,
-    INI_ERR_NOMEM
+    INI_ERR_SYNTAX, /* Syntax Error */
+    INI_ERR_ARG,    /* Arguments Error */
+    INI_ERR_IO,     /* Input/Output Error */
+    INI_ERR_NOMEM   /* Memory Error */
 } IniStatus;
 
 /* Lê informações estruturadas em .ini de arquivo ou de qualquer stream */
